@@ -3,7 +3,7 @@ import json, os, urllib.request
 WEBHOOK = os.environ["WEBHOOK_URL"]
 API = "https://www.toontownrewritten.com/api/invasions"
 UA = "invasion-notifier (personal use)"
-WANTED = ["Cold Caller", "Short Change", "Bottom Feeder", "Flunky"]
+WANTED = json.load(open("config.json"))["wanted"]
 STATE = "state.json"
 
 def get_json(url):

@@ -18,7 +18,11 @@ def notify(text):
         headers={"Content-Type": "application/json", "User-Agent": UA})
     urllib.request.urlopen(req)
 
-data = get_json(API)
+try:
+    data = get_json(API)
+except Exception as e:
+    print("API error:", e)
+    raise SystemExit(0)
 if data.get("error") is not None:
     raise SystemExit(0)
 
